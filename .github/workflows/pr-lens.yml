@@ -1,6 +1,6 @@
-# PR Lens (https://github.com/coldteadotai/pr-lens): architecture + data-flow
-# diagrams on every pull request, drawn in our own CI with our own model key
-# (OpenRouter, secret PR_LENS_API_KEY), so there is no prlens.dev plan to pay.
+# PR Lens (https://github.com/coldteadotai/pr-lens) through 40RTY-ai/pr-lens-ci:
+# diagrams in the PR comment plus our own interactive walkthrough viewer
+# (private Vercel preview), drawn with our own OpenRouter key. No paid plan.
 name: PR Lens
 
 on:
@@ -24,10 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: coldteadotai/pr-lens/packages/action@v0
+      - uses: 40RTY-ai/pr-lens-ci@main
         with:
           api-key: ${{ secrets.PR_LENS_API_KEY }}
-          provider: openai-compatible
-          base-url: https://openrouter.ai/api/v1
-          model: google/gemini-3.7-flash
-          branding: false
+          vercel-token: ${{ secrets.PR_LENS_VERCEL_TOKEN }}
