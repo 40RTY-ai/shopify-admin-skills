@@ -1,0 +1,33 @@
+# PR Lens (https://github.com/coldteadotai/pr-lens): architecture + data-flow
+# diagrams on every pull request, drawn in our own CI with our own model key
+# (OpenRouter, secret PR_LENS_API_KEY), so there is no prlens.dev plan to pay.
+name: PR Lens
+
+on:
+  pull_request:
+
+permissions:
+  contents: write # publish the rendered SVGs to the orphan pr-lens branch
+  pull-requests: write # post the comment
+
+concurrency:
+  group: pr-lens-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lens:
+    # fork PRs get no secrets
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: coldteadotai/pr-lens/packages/action@v0
+        with:
+          api-key: ${{ secrets.PR_LENS_API_KEY }}
+          provider: openai-compatible
+          base-url: https://openrouter.ai/api/v1
+          model: google/gemini-3.7-flash
+          branding: false
