@@ -27,7 +27,7 @@ Aggregates orders by their first-touch traffic source — extracted from each or
 | min_orders | integer | no | 1 | Minimum orders per source to include in the human-readable summary |
 | group_by | string | no | category | Grouping level: `category` (direct/organic/paid/social/email/referral), `domain` (raw referrer host), or `utm_source` (UTM param value) |
 | include_utm | bool | no | true | When true, parse `utm_source`, `utm_medium`, `utm_campaign` from `landingPageUrl` query string |
-| ai_sources | bool | no | true | When true, classify AI assistant referrals (ChatGPT, Perplexity, Copilot, Gemini, Claude) as `ai-<assistant>` and add an AI subtotal to the report |
+| ai_sources | bool | no | true | When true, classify AI assistant referrals (ChatGPT, Perplexity, Copilot, Gemini, Claude, Meta AI, You.com) as `ai-<assistant>` and add an AI subtotal to the report |
 
 ## Safety
 
@@ -57,9 +57,11 @@ Aggregates orders by their first-touch traffic source — extracted from each or
    |---|---|---|
    | `ai-chatgpt` | `chatgpt.com`, `chat.openai.com`, `android-app://com.openai.chatgpt` | `chatgpt.com` |
    | `ai-perplexity` | `perplexity.ai`, `www.perplexity.ai` | `perplexity` |
-   | `ai-copilot` | `copilot.microsoft.com` | — |
+   | `ai-copilot` | `copilot.microsoft.com`, `bing.com/chat` | — |
    | `ai-gemini` | `gemini.google.com` | — |
    | `ai-claude` | `claude.ai` | — |
+   | `ai-meta` | `meta.ai` | — |
+   | `ai-you` | `you.com` | — |
 
    Keep the table easy to extend: new assistants are one row.
 
