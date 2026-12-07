@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { readRoutines, readSkills, skillsByCategory } from '../lib/catalog';
 
 /**
@@ -14,7 +15,12 @@ import { readRoutines, readSkills, skillsByCategory } from '../lib/catalog';
  * name would shadow this route and keep serving the old copy.
  */
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const notes = (await getCollection('back-office', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const noteLines = notes
+    .map((n) => `- [${n.data.title}](https://skills.40rty.ai/back-office/${n.id}/): ${n.data.answer}`)
+    .join('\n');
   const skills = readSkills();
   const routines = readRoutines();
   const grouped = skillsByCategory(skills);
@@ -68,10 +74,15 @@ Always-on agents that run on a cron and monitor the store:
 
 ${routineLines}
 
+## The Back Office (field notes and how-to guides)
+
+${noteLines}
+
 ## Key Pages
 
 - Skills directory: https://skills.40rty.ai/skills/
 - Routines directory: https://skills.40rty.ai/routines/
+- The Back Office (guides): https://skills.40rty.ai/back-office/
 - GitHub source: https://github.com/40RTY-ai/shopify-admin-skills
 - Full documentation: https://skills.40rty.ai/llms-full.txt
 - Built by: https://40rty.ai
