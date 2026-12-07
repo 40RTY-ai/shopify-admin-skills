@@ -1,7 +1,7 @@
 ---
 name: shopify-admin-referral-source-attribution
 role: marketing
-description: "Read-only: parses each order's landing site and referrer URL to break down orders, revenue, and AOV by traffic source — direct, organic, paid, social, email, or referral domain."
+description: "Read-only: parses each order's landing site and referrer URL to break down orders, revenue, and AOV by traffic source — direct, organic, paid, social, email, AI assistant, or referral domain."
 toolkit: shopify-admin, shopify-admin-execution
 api_version: "2025-01"
 graphql_operations:
@@ -27,6 +27,7 @@ Aggregates orders by their first-touch traffic source — extracted from each or
 | min_orders | integer | no | 1 | Minimum orders per source to include in the human-readable summary |
 | group_by | string | no | category | Grouping level: `category` (direct/organic/paid/social/email/referral), `domain` (raw referrer host), or `utm_source` (UTM param value) |
 | include_utm | bool | no | true | When true, parse `utm_source`, `utm_medium`, `utm_campaign` from `landingPageUrl` query string |
+| ai_sources | bool | no | true | When true, classify AI assistant referrals (ChatGPT, Perplexity, Copilot, Gemini, Claude) as `ai-<assistant>` and add an AI subtotal to the report |
 
 ## Safety
 
@@ -41,6 +42,7 @@ Aggregates orders by their first-touch traffic source — extracted from each or
 2. For each order, derive a normalized source:
    - If `customerJourneySummary.firstVisit.utmParameters.source` is set → use it (strongest signal)
    - Else parse UTM params from `landingPageUrl` query string when `include_utm: true`
+   - When `ai_sources: true`, check the UTM source and the referrer against the AI assistant table below **before** the other rules. A match becomes `ai-<assistant>` (category `ai-assistant`).
    - Else extract host from `referrerUrl` and map to a category:
      - empty/null → `direct`
      - google.com / bing.com / duckduckgo.com → `organic-search`
@@ -48,6 +50,18 @@ Aggregates orders by their first-touch traffic source — extracted from each or
      - facebook.com / instagram.com / tiktok.com / x.com / twitter.com / pinterest.com / youtube.com → `social-<host>`
      - mail/gmail/outlook hosts → `email`
      - any other host → `referral-<host>`
+
+   **AI assistant table** (match the host, or the `utm_source` value, case-insensitive):
+
+   | Assistant | Referrer hosts / app referrers | Typical `utm_source` |
+   |---|---|---|
+   | `ai-chatgpt` | `chatgpt.com`, `chat.openai.com`, `android-app://com.openai.chatgpt` | `chatgpt.com` |
+   | `ai-perplexity` | `perplexity.ai`, `www.perplexity.ai` | `perplexity` |
+   | `ai-copilot` | `copilot.microsoft.com` | — |
+   | `ai-gemini` | `gemini.google.com` | — |
+   | `ai-claude` | `claude.ai` | — |
+
+   Keep the table easy to extend: new assistants are one row.
 
 3. Aggregate by the chosen `group_by` dimension:
    - orders count
@@ -139,6 +153,14 @@ ATTRIBUTION REPORT  (<days_back> days, group: <group_by>)
   <source>            Orders: <n>  Revenue: $<n>  AOV: $<n>  New cust: <pct>%
   ...
 
+  AI assistants (floor — see note)
+  ─────────────────────────────────────────
+  ai-<assistant>      Orders: <n>  Revenue: $<n>  AOV: $<n>  Share of revenue: <pct>%
+  AI total            Orders: <n>  Revenue: $<n>  Share of revenue: <pct>%
+
+  Note: AI-referred orders are a floor. Links opened from AI apps often
+  lose their referrer and show up as direct.
+
   Output: attribution_<date>.csv
 ══════════════════════════════════════════════
 ```
@@ -154,6 +176,15 @@ For `format: json`, emit:
     "orders": 0,
     "revenue": 0,
     "currency": "USD"
+  },
+  "ai_assistants": {
+    "orders": 0,
+    "revenue": 0,
+    "revenue_share_pct": 0,
+    "is_floor": true,
+    "by_assistant": [
+      { "source": "ai-chatgpt", "orders": 0, "revenue": 0 }
+    ]
   },
   "sources": [
     {
@@ -184,5 +215,7 @@ CSV file `attribution_<YYYY-MM-DD>.csv` with columns:
 - Use `group_by: utm_source` when running structured campaigns with consistent UTM tagging — this is the highest-fidelity attribution signal.
 - Use `group_by: category` for board-level summaries; merchants want "how much came from social" before "how much came from `instagram.com/p/abc`".
 - Cross-reference with `discount-roi-calculator` — combining "which source drives the order" with "which discount the order used" reveals where paid acquisition actually pays off.
+- AI assistant numbers are a **floor**, not a total. ChatGPT search links usually carry `utm_source=chatgpt.com`, but clicks from the ChatGPT mobile apps often lose the tag (Android may send `android-app://com.openai.chatgpt`; iOS usually looks like direct). Track the trend over time rather than the absolute number.
+- Run with `ai_sources: true` monthly and note the date you started, so the AI share has a baseline. Pair with `agentic-readiness-audit` to see whether readiness fixes move it.
 - Beware of "direct" inflation — many email-app and social-app clicks lose their referrer and surface as direct. Use UTM tagging on outbound links to recover that signal.
 - Run on a multi-month horizon (`days_back: 90`) for low-volume stores so percentage breakdowns aren't dominated by a handful of orders.
