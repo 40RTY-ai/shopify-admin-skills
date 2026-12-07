@@ -27,7 +27,7 @@ Aggregates orders by their first-touch traffic source — extracted from each or
 | min_orders | integer | no | 1 | Minimum orders per source to include in the human-readable summary |
 | group_by | string | no | category | Grouping level: `category` (direct/organic/paid/social/email/referral), `domain` (raw referrer host), or `utm_source` (UTM param value) |
 | include_utm | bool | no | true | When true, parse `utm_source`, `utm_medium`, `utm_campaign` from `landingPageUrl` query string |
-| ai_sources | bool | no | true | When true, classify AI assistant referrals (ChatGPT, Perplexity, Copilot, Gemini, Claude) as `ai-<assistant>` and add an AI subtotal to the report |
+| ai_sources | bool | no | true | When true, classify AI assistant referrals (ChatGPT, Perplexity, Copilot, Gemini, Claude, Meta AI, You.com) as `ai-<assistant>` and add an AI subtotal to the report |
 
 ## Safety
 
@@ -51,17 +51,26 @@ Aggregates orders by their first-touch traffic source — extracted from each or
      - mail/gmail/outlook hosts → `email`
      - any other host → `referral-<host>`
 
-   **AI assistant table** (match the host, or the `utm_source` value, case-insensitive):
+   **AI assistant table** (match the host or host + path, or the `utm_source` value, case-insensitive). Aligned with the AI-referrer list used in 40rty AgentIQ:
 
    | Assistant | Referrer hosts / app referrers | Typical `utm_source` |
    |---|---|---|
    | `ai-chatgpt` | `chatgpt.com`, `chat.openai.com`, `android-app://com.openai.chatgpt` | `chatgpt.com` |
    | `ai-perplexity` | `perplexity.ai`, `www.perplexity.ai` | `perplexity` |
-   | `ai-copilot` | `copilot.microsoft.com` | — |
+   | `ai-copilot` | `copilot.microsoft.com`, `bing.com/chat` (host + path) | — |
    | `ai-gemini` | `gemini.google.com` | — |
    | `ai-claude` | `claude.ai` | — |
+   | `ai-meta` | `meta.ai`, `www.meta.ai` | — |
+   | `ai-you` | `you.com` | — |
 
    Keep the table easy to extend: new assistants are one row.
+
+   **Sub-types** (applied after an AI match, from the first-visit UTM parameters):
+   - `utm_medium` is `paid`, `cpc`, or `ppc` → `ai-<assistant>-ads` (for example ChatGPT Ads).
+   - `utm_medium` is `feed` → `ai-<assistant>-feed` (product feed clicks).
+   - Otherwise → organic `ai-<assistant>`.
+
+   Google AI Mode has no referrer of its own that this skill can tell apart from Google Search; those visits stay in `organic-search`.
 
 3. Aggregate by the chosen `group_by` dimension:
    - orders count
