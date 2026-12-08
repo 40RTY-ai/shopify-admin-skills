@@ -64,6 +64,16 @@ const jsonLd = [
     ))}
   </section>
 
+  <section class="bo-how" aria-labelledby="bo-how-h">
+    <h2 id="bo-how-h">How each note works</h2>
+    <ol>
+      <li><strong>A real question.</strong> Each note starts from a thread in the Shopify Community where merchants or builders asked how to do something with AI, and links back to it.</li>
+      <li><strong>A short answer first.</strong> The top of every note answers the question in a few sentences, so you can stop there if that is all you need.</li>
+      <li><strong>The skills that do the job.</strong> Every note lists the free skills it uses, says which ones only read your store and which ones change it, and shows how to preview a change before it is applied.</li>
+    </ol>
+    <p>New to the library? Browse <a href="/skills/">all skills</a> or the <a href="/routines/">scheduled routines</a>, or install everything with <code>npx skills add 40RTY-ai/shopify-admin-skills</code>.</p>
+  </section>
+
   <SignupSection />
 </Base>
 
@@ -105,6 +115,17 @@ const jsonLd = [
     display: grid;
     gap: 16px;
   }
+  .bo-how {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 8px 24px 56px;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+  .bo-how h2 { font-family: var(--font-heading); color: var(--color-text); font-size: 1.4rem; margin: 0 0 12px; }
+  .bo-how ol { padding-left: 1.2rem; display: grid; gap: 8px; margin: 0 0 16px; }
+  .bo-how strong { color: var(--color-text); }
+  .bo-how a { color: var(--color-dark); }
   .bo-card {
     display: block;
     background: var(--color-card);

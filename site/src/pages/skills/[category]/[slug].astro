@@ -96,8 +96,12 @@ function renderMarkdown(md: string): string {
     tableRows = [];
   }
 
+  // Escape first: SKILL.md text such as `<img>` must show as text, not render as a tag.
   function inlineFormat(text: string): string {
     return text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
@@ -156,11 +160,35 @@ function renderMarkdown(md: string): string {
 }
 
 const renderedContent = renderMarkdown(content);
+
+// Search results cut descriptions at about 155 characters. SKILL.md
+// descriptions are written for agents and stay as they are; the page meta
+// description is fitted here: long ones end at the last full clause, short
+// ones say what the page is.
+function metaDescription(desc: string): string {
+  const d = desc.replace(/\s+/g, ' ').trim();
+  const MAX = 155;
+  if (d.length > MAX) {
+    // First try dropping the parenthetical examples, which keeps the full sentence.
+    const short = d.replace(/\s*\([^)]*\)/g, '');
+    if (short.length <= MAX) return short;
+    const cut = d.slice(0, MAX);
+    const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf(' — '), cut.lastIndexOf('; '), cut.lastIndexOf(', '));
+    let base = stop > 100 ? cut.slice(0, stop) : cut.slice(0, cut.lastIndexOf(' '));
+    // Never end inside an open parenthesis.
+    if (base.split('(').length > base.split(')').length) base = base.slice(0, base.lastIndexOf(' ('));
+    return base.replace(/[\s,;:(—-]+$/, '') + '…';
+  }
+  const suffix = ' Free, open-source skill for Claude Code and Cursor.';
+  if (d.length < 120 && d.length + suffix.length <= MAX) return d.replace(/\.?$/, '.') + suffix;
+  return d;
+}
+const metaDesc = metaDescription(frontmatter.description);
 ---
 
 <Base
   title={`${humanName(frontmatter.name)} — Shopify Admin Skills`}
-  description={frontmatter.description}
+  description={metaDesc}
   type="article"
   jsonLd={{
     '@context': 'https://schema.org',
