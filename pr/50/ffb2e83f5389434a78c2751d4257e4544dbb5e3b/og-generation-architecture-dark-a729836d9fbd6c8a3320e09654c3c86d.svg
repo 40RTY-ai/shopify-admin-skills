@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 700" width="1284" height="700" role="img" aria-label="OG Image Pipeline Architecture" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif">
+<title>OG Image Pipeline Architecture</title>
+<desc>Overview of the dynamic social image rendering pipeline from content metadata through Satori and Resvg.</desc>
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="rgba(110,118,129,.22)"/></pattern><marker id="mk-added" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/></marker><marker id="mko-added" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mk-modified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d29922"/></marker><marker id="mko-modified" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#d29922" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mk-removed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f85149"/></marker><marker id="mko-removed" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#f85149" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mk-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e7681"/></marker><marker id="mko-neutral" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#6e7681" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="1284" height="700" rx="12" fill="#0d1117"/>
+<rect x="0" y="0" width="1284" height="700" rx="12" fill="url(#dots)"/>
+<g><rect class="lanebox" x="16" y="44" width="404" height="640" rx="12" fill="rgba(110,118,129,.07)"/>
+<text class="lanelabel" x="32" y="68" font-size="10" font-weight="700" letter-spacing=".12em" fill="#9198a1">CONTENT &amp; SCHEMA · ASTRO CONTENT COLLECTIONS &amp;…</text>
+<rect class="lanebox" x="440" y="44" width="404" height="640" rx="12" fill="rgba(110,118,129,.07)"/>
+<text class="lanelabel" x="456" y="68" font-size="10" font-weight="700" letter-spacing=".12em" fill="#9198a1">SITE ROUTES · ASTRO PAGES &amp; API ENDPOINTS</text>
+<rect class="lanebox" x="864" y="44" width="404" height="640" rx="12" fill="rgba(110,118,129,.07)"/>
+<text class="lanelabel" x="880" y="68" font-size="10" font-weight="700" letter-spacing=".12em" fill="#9198a1">OG GENERATION ENGINE · SATORI &amp; RESVG RENDERER</text></g>
+<g><path class="edge edge-modified" d="M218,144 L218,196" marker-end="url(#mk-modified)" fill="none" stroke="#d29922" stroke-width="1.5"/>
+<path class="edge edge-modified" d="M404,214 L409,214 C411.76,214 414,216.24 414,219 L414,305 C414,316.6 423.4,326 435,326 L456,326" marker-end="url(#mk-modified)" fill="none" stroke="#d29922" stroke-width="1.5"/>
+<path class="edge edge-added" d="M404,230 L417,230 C424.18,230 430,235.82 430,243 L430,417 C430,424.18 435.82,430 443,430 L456,430" marker-end="url(#mk-added)" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+<path class="edge edge-added" d="M642,352 L642,404" marker-end="url(#mk-added)" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+<path class="glow" stroke="#3fb950" d="M828,430 L837,430 C841.97,430 846,434.03 846,439 L846,509 C846,518.39 853.61,526 863,526 L880,526" fill="none" stroke-width="7" opacity="0.14"/>
+<path class="edge edge-added hero" d="M828,430 L837,430 C841.97,430 846,434.03 846,439 L846,509 C846,518.39 853.61,526 863,526 L880,526" marker-end="url(#mk-added)" fill="none" stroke="#3fb950" stroke-width="2.25"/>
+<path class="edge edge-added" d="M880,542 L871,542 C866.03,542 862,546.03 862,551 L862,564 C862,576.15 852.15,586 840,586 L472,586 C457.64,586 446,597.64 446,612 L446,617 C446,628.6 436.6,638 425,638 L404,638" marker-end="url(#mk-added)" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+<path class="edge edge-added" d="M1066,560 L1066,581 C1066,592.6 1056.6,602 1045,602 L975,602 C972.24,602 970,604.24 970,607 L970,612" marker-end="url(#mk-added)" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+<path class="edge edge-added" d="M1066,560 L1066,565 C1066,567.76 1068.24,570 1071,570 L1141,570 C1152.6,570 1162,579.4 1162,591 L1162,612" marker-end="url(#mk-added)" fill="none" stroke="#3fb950" stroke-width="1.5"/></g>
+<g><g class="cardsh" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))"><rect class="card card-modified" x="32" y="92" width="372" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#d29922" stroke-opacity="0.5"/>
+<rect class="chip" x="46" y="105" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><circle class="glyph" fill="#9198a1" cx="54" cy="118" r="1.8"/>
+<circle class="glyph" fill="#9198a1" cx="59" cy="118" r="1.8"/>
+<circle class="glyph" fill="#9198a1" cx="64" cy="118" r="1.8"/></g>
+<text class="ntitle" x="82" y="123" font-size="13" font-weight="600" fill="#e6edf3">Back Office Notes</text>
+<g class="bdg bdg-modified"><rect x="330.38" y="84" width="66.62" height="16" rx="8" fill="rgba(187,128,9,.15)" stroke="rgba(210,153,34,.4)" stroke-width="1"/><text x="363.69" y="95" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#d29922">CHANGED</text></g></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))"><rect class="card card-modified" x="32" y="196" width="372" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#d29922" stroke-opacity="0.5"/>
+<rect class="chip" x="46" y="209" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><path class="glyph-stroke" d="M52,218 h14" stroke="#9198a1" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M52,226 h14" stroke="#9198a1" stroke-width="1.4" fill="none"/>
+<circle class="glyph" fill="#9198a1" cx="57" cy="218" r="2.2"/>
+<circle class="glyph" fill="#9198a1" cx="62" cy="226" r="2.2"/></g>
+<text class="ntitle" x="82" y="227" font-size="13" font-weight="600" fill="#e6edf3">content.config.ts</text>
+<g class="bdg bdg-modified"><rect x="330.38" y="188" width="66.62" height="16" rx="8" fill="rgba(187,128,9,.15)" stroke="rgba(210,153,34,.4)" stroke-width="1"/><text x="363.69" y="199" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#d29922">CHANGED</text></g></g>
+<g class="cardsh context" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))" opacity="0.82"><rect class="card" x="32" y="612" width="372" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#3d444d"/>
+<rect class="chip" x="46" y="625" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><circle class="glyph" fill="#9198a1" cx="54" cy="638" r="1.8"/>
+<circle class="glyph" fill="#9198a1" cx="59" cy="638" r="1.8"/>
+<circle class="glyph" fill="#9198a1" cx="64" cy="638" r="1.8"/></g>
+<text class="ntitle" x="82" y="643" font-size="13" font-weight="600" fill="#e6edf3">Skill Markdown Files</text></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))"><rect class="card card-modified" x="456" y="300" width="372" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#d29922" stroke-opacity="0.5"/>
+<rect class="chip" x="470" y="313" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><path class="glyph" fill="#9198a1" d="M476,320 L490,326 L476,332 Z"/></g>
+<text class="ntitle" x="506" y="331" font-size="13" font-weight="600" fill="#e6edf3">[slug].astro</text>
+<g class="bdg bdg-modified"><rect x="754.38" y="292" width="66.62" height="16" rx="8" fill="rgba(187,128,9,.15)" stroke="rgba(210,153,34,.4)" stroke-width="1"/><text x="787.69" y="303" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#d29922">CHANGED</text></g></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))"><rect class="card card-added" x="456" y="404" width="372" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#3fb950" stroke-opacity="0.55"/>
+<rect class="chip" x="470" y="417" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><path class="glyph" fill="#9198a1" d="M476,424 L490,430 L476,436 Z"/></g>
+<text class="ntitle" x="506" y="435" font-size="13" font-weight="600" fill="#e6edf3">og/back-office/[slug].png.ts</text>
+<g class="bdg bdg-added"><rect x="780.45" y="396" width="40.55" height="16" rx="8" fill="rgba(46,160,67,.15)" stroke="rgba(63,185,80,.4)" stroke-width="1"/><text x="800.73" y="407" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#3fb950">NEW</text></g></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))"><rect class="card card-added" x="880" y="508" width="372" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#3fb950" stroke-opacity="0.55"/>
+<rect class="chip" x="894" y="521" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><text class="glyph" x="907" y="538.5" text-anchor="middle" fill="#9198a1" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">{ }</text></g>
+<text class="ntitle" x="930" y="539" font-size="13" font-weight="600" fill="#e6edf3">lib/og.ts</text>
+<g class="bdg bdg-added"><rect x="1204.45" y="500" width="40.55" height="16" rx="8" fill="rgba(46,160,67,.15)" stroke="rgba(63,185,80,.4)" stroke-width="1"/><text x="1224.73" y="511" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#3fb950">NEW</text></g></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))"><rect class="card card-added" x="880" y="612" width="180" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#3fb950" stroke-opacity="0.55"/>
+<rect class="chip" x="894" y="625" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><circle class="glyph" fill="#9198a1" cx="902" cy="638" r="1.8"/>
+<circle class="glyph" fill="#9198a1" cx="907" cy="638" r="1.8"/>
+<circle class="glyph" fill="#9198a1" cx="912" cy="638" r="1.8"/></g>
+<text class="ntitle" x="930" y="643" font-size="10.5" font-weight="600" fill="#e6edf3">OG Assets (Fonts &amp; L…</text>
+<g class="bdg bdg-added"><rect x="1012.45" y="604" width="40.55" height="16" rx="8" fill="rgba(46,160,67,.15)" stroke="rgba(63,185,80,.4)" stroke-width="1"/><text x="1032.73" y="615" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#3fb950">NEW</text></g></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(0,0,0,.28))"><rect class="card card-added" x="1072" y="612" width="180" height="52" rx="10" fill="#1c2128" stroke-width="1" stroke="#3fb950" stroke-opacity="0.55"/>
+<rect class="chip" x="1086" y="625" width="26" height="26" rx="7" fill="rgba(110,118,129,.18)"/><g><path class="glyph-stroke" d="M1099,631 l6.5,3.5 v7 l-6.5,3.5 l-6.5,-3.5 v-7 Z" stroke="#9198a1" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M1092.5,634.5 l6.5,3.5 l6.5,-3.5" stroke="#9198a1" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M1099,638 v7" stroke="#9198a1" stroke-width="1.4" fill="none"/></g>
+<text class="ntitle" x="1122" y="643" font-size="11.5" font-weight="600" fill="#e6edf3">satori &amp; resvg-js</text>
+<g class="bdg bdg-added"><rect x="1204.45" y="604" width="40.55" height="16" rx="8" fill="rgba(46,160,67,.15)" stroke="rgba(63,185,80,.4)" stroke-width="1"/><text x="1224.73" y="615" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#3fb950">NEW</text></g></g></g>
+<g><g><rect class="lpill" x="153.47" y="162.5" width="129.06" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-modified" x="218" y="173.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#d29922">validates against schema</text></g>
+<g><rect class="lpill" x="321.79" y="260" width="104.42" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-modified" x="374" y="271" text-anchor="middle" font-size="9.5" font-weight="600" fill="#d29922">supplies frontmatter</text></g>
+<g><rect class="lpill" x="389.54" y="364" width="80.93" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-added" x="430" y="375" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3fb950">getStaticPaths</text></g>
+<g><rect class="lpill" x="585.59" y="370.5" width="112.82" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-added" x="642" y="381.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3fb950">ogImage URL &amp; meta</text></g>
+<g><rect class="lpill" x="782.89" y="468" width="126.23" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-added" x="846" y="479" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3fb950">renderWorkOrder(props)</text></g>
+<g><rect class="lpill" x="586.72" y="578.5" width="138.56" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-added" x="656" y="589.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3fb950">checks mutations for stamp</text></g>
+<g><rect class="lpill" x="961.92" y="573.5" width="101.08" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-added" x="1012.46" y="584.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3fb950">loads fonts &amp; logos</text></g>
+<g><rect class="lpill" x="1067" y="573" width="143.04" height="15" rx="7.5" fill="#0d1117" stroke="#21262d" stroke-width="1"/><text class="ltext ltext-added" x="1138.52" y="584" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3fb950">renders tree -&gt; SVG -&gt; PNG</text></g></g>
+</svg>
