@@ -78,16 +78,25 @@ export interface WorkOrder {
 }
 
 /** Assistants shoppers arrive from. Names only where the brand does not license its mark. */
-const ASSISTANTS: { name: string; icon?: string; color?: string }[] = [
+const ASSISTANTS: { name: string; icon?: string; color?: string; wordmark?: boolean }[] = [
   { name: 'ChatGPT' },
   { name: 'Gemini', icon: 'googlegemini.svg', color: '#8E75B2' },
   { name: 'Perplexity', icon: 'perplexity.svg', color: '#1FB8CD' },
   { name: 'Claude', icon: 'claude.svg', color: '#D97757' },
   { name: 'Copilot' },
   { name: 'Meta AI', icon: 'metaai.svg', color: '#9844FF' },
+  // Shop's mark is a wordmark, so its chip shows the logo instead of a name.
+  { name: 'Shop', icon: 'shop.svg', wordmark: true },
 ];
 
 function chip(a: (typeof ASSISTANTS)[number]): El {
+  if (a.wordmark && a.icon) {
+    return h(
+      'div',
+      { alignItems: 'center', padding: '9px 16px', borderRadius: 999, background: '#5A31F4', border: '1.5px solid #5A31F4' },
+      img(logo(a.icon), 52, 21),
+    );
+  }
   return h(
     'div',
     {
@@ -196,16 +205,11 @@ export async function renderWorkOrder(o: WorkOrder): Promise<Buffer> {
       ),
       h('div', { marginTop: 12, flexWrap: 'wrap', gap: 10, width: 600 }, ASSISTANTS.map(chip)),
     ),
-    // Footer: the platform marks merchants already know.
+    // Footer: Shopify and the Built for Shopify badge.
     h(
       'div',
       { position: 'absolute', left: 64, bottom: 46, alignItems: 'center', gap: 22 },
       img(logo('shopify.svg', '#95BF47'), 34, 34),
-      h(
-        'div',
-        { background: '#5A31F4', borderRadius: 10, padding: '8px 14px', alignItems: 'center' },
-        img(logo('shop.svg'), 54, 22),
-      ),
       img(logo('built-for-shopify-light.svg'), 198, 40),
       h('div', { color: C.muted, fontFamily: 'Mono', fontSize: 16, marginLeft: 10 }, 'skills.40rty.ai'),
     ),
