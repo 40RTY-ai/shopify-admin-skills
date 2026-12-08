@@ -4,6 +4,7 @@ import SignupSection from '../../components/SignupSection.astro';
 import { getCollection, render } from 'astro:content';
 import { ORGANIZATION_REF } from '../../lib/schema';
 import { readSkills } from '../../lib/catalog';
+import { workOrderAlt } from '../../lib/og';
 
 export async function getStaticPaths() {
   const notes = await getCollection('back-office', ({ data }) => !data.draft);
@@ -29,6 +30,8 @@ const minutes = Math.max(1, Math.round(words / 220));
 const fmt = (x: Date) =>
   x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const url = `https://skills.40rty.ai/back-office/${note.id}/`;
+const ogImage = `https://skills.40rty.ai/og/back-office/${note.id}.png`;
+const ogAlt = d.no ? workOrderAlt({ no: d.no, title: d.title, skills: d.skills }) : d.title;
 const pretty = (name: string) =>
   name.replace(/^shopify-admin-/, '').split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')
     .replace('Jsonld', 'JSON-LD').replace('Llms Txt', 'llms.txt').replace(/\bSeo\b/, 'SEO');
@@ -42,6 +45,7 @@ const jsonLd: Record<string, unknown>[] = [
     abstract: d.answer,
     url,
     mainEntityOfPage: url,
+    image: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630, caption: ogAlt },
     datePublished: d.pubDate.toISOString(),
     dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
     author: ORGANIZATION_REF,
@@ -74,7 +78,7 @@ if (d.faq.length) {
 }
 ---
 
-<Base title={d.seoTitle ?? d.title} description={d.description} type="article" jsonLd={jsonLd}>
+<Base title={d.seoTitle ?? d.title} description={d.description} type="article" ogImage={ogImage} jsonLd={jsonLd}>
   <article class="bo-article">
     <nav class="bo-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> / <a href="/back-office/">The Back Office</a>

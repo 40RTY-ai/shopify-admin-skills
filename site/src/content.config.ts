@@ -27,6 +27,10 @@ const backOffice = defineCollection({
     // Where the idea came from. Credit every community thread used.
     sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    // Work order number on the social image (No. 001, 002, ...). Never reuse one.
+    no: z.number().int().positive().optional(),
+    // Short task line on the work order ticket, max 24 chars, e.g. "count AI orders".
+    task: z.string().max(24).optional(),
     draft: z.boolean().default(false),
   }),
 });
