@@ -3,6 +3,8 @@ title: "What AI shoppers can't see in your Shopify catalog (and how to fix it)"
 seoTitle: "What AI Shoppers Can't See in Your Shopify Catalog"
 description: "AI shopping assistants read your store's data, not your design. Check what they miss (prices, barcodes, structured data) and fix it with three free skills."
 answer: "AI shopping assistants like ChatGPT read the data behind your store, not the page your customers see. If a price only appears after JavaScript runs, a product has no barcode, or the page has no structured data, the assistant may skip the product. You can check this yourself in five minutes, and fix most of it with three free skills."
+no: 1
+task: "fix what AI cannot see"
 pubDate: 2026-12-07
 skills:
   - agentic/shopify-admin-agentic-readiness-audit

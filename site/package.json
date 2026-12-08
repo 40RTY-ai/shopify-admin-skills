@@ -14,11 +14,13 @@
   "dependencies": {
     "@astrojs/react": "^5.0.4",
     "@astrojs/sitemap": "^3.7.3",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^6.1.5",
     "gray-matter": "^4.0.3",
     "motion": "^12.38.0",
     "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react-dom": "^19.2.5",
+    "satori": "^0.64.3"
   },
   "devDependencies": {
     "@types/react": "^19.2.14",

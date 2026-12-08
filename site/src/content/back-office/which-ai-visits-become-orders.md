@@ -3,6 +3,8 @@ title: "Which AI visits become orders? Find ChatGPT and Perplexity sales in Shop
 seoTitle: "Find AI-Referred Orders in Your Shopify Store"
 description: "See how many orders ChatGPT, Perplexity, Gemini, Copilot and Claude send your Shopify store, why the number is a floor, and how to track the trend."
 answer: "Shopify records where each order's first visit came from. Orders whose first visit came from chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai, meta.ai or you.com are AI-referred. Count them monthly with a free skill. Treat the number as a floor: clicks from AI apps often lose their source and show up as direct."
+no: 3
+task: "count AI orders"
 pubDate: 2026-12-07
 skills:
   - marketing/shopify-admin-referral-source-attribution

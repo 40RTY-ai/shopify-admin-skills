@@ -3,6 +3,8 @@ title: "Run your Shopify catalog with an AI assistant, with approval on every ch
 seoTitle: "Run Your Shopify Catalog with AI, With Approval"
 description: "Let an AI assistant clean up titles, tags, and prices in your Shopify store without surprises: read freely, preview every change, approve before it happens."
 answer: "Let the assistant read as much as it wants, but make it show you every change before it happens. Work in batches of 20–50 products, test risky changes on a copy first, and keep prices, inventory, discounts, redirects, and theme publishing behind your approval."
+no: 2
+task: "edit catalog safely"
 pubDate: 2026-12-07
 skills:
   - merchandising/shopify-admin-product-data-completeness-score
