@@ -75,6 +75,8 @@ export interface WorkOrder {
   title: string;
   task?: string;
   skills: string[];
+  /** Overrides the stamp when the note only uses a writing skill in a read-only mode. */
+  stamp?: Stamp;
 }
 
 /** Assistants shoppers arrive from. Names only where the brand does not license its mark. */
@@ -179,7 +181,7 @@ function ticket(o: WorkOrder, stamp: Stamp): El {
 }
 
 export async function renderWorkOrder(o: WorkOrder): Promise<Buffer> {
-  const stamp = stampFor(o.skills);
+  const stamp = o.stamp ?? stampFor(o.skills);
   const tree = h(
     'div',
     { width: 1200, height: 630, background: C.desk, position: 'relative', fontFamily: 'Inter' },
