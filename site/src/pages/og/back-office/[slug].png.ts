@@ -8,7 +8,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   );
   return notes.map((note, i) => ({
     params: { slug: note.id },
-    props: { no: note.data.no ?? i + 1, title: note.data.title, task: note.data.task, skills: note.data.skills },
+    props: { no: note.data.no ?? i + 1, title: note.data.title, task: note.data.task, skills: note.data.skills, stamp: note.data.stamp },
   }));
 };
 

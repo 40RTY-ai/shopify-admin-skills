@@ -31,6 +31,8 @@ const backOffice = defineCollection({
     no: z.number().int().positive().optional(),
     // Short task line on the work order ticket, max 24 chars, e.g. "count AI orders".
     task: z.string().max(24).optional(),
+    // Stamp on the work order. Set it when the note uses a writing skill in a read-only mode.
+    stamp: z.enum(['AUDIT', 'REPORT', 'PREVIEW → APPLY']).optional(),
     draft: z.boolean().default(false),
   }),
 });
