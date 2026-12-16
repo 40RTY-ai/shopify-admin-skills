@@ -24,7 +24,7 @@ faq:
   - q: "Do my theme and cart rules apply to these orders?"
     a: "Not reliably. Merchants in the thread report that rules that live only in the theme or cart drawer, such as age checkboxes, postcode checkers, fees and minimum quantities, can be skipped when an agent builds the checkout. Rules set in your admin, like shipping zones and prices, still apply."
   - q: "Will these skills change anything in my store?"
-    a: "No. All four checks are read-only. Agentic Policy Readability can also write policy text, but it only reports gaps unless you switch it to apply mode, and it previews first by default."
+    a: "No. All four checks are read-only. Agentic Policy Readability can also save policy text that you supply, but it only reports gaps unless you switch it to apply mode, and it previews first by default."
 ---
 
 ## What merchants raised in the thread
@@ -65,7 +65,7 @@ A title and at least one image are required, so these products are left out.
 
 > "Run the policy readability audit for REFUND_POLICY, SHIPPING_POLICY, PRIVACY_POLICY and TERMS_OF_SERVICE. Audit only."
 
-If one is missing, write it in Settings > Policies, or ask the skill to draft it and preview it before anything is saved.
+If one is missing, write it in Settings > Policies, or give the skill your own text and preview it before anything is saved. It never writes legal text for you.
 
 ### 4. Whether your shipping zones match your policy
 
