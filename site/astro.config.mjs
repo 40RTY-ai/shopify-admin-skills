@@ -1,5 +1,6 @@
 // @ts-check
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import matter from 'gray-matter';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { defineConfig } from 'astro/config';
@@ -34,6 +35,24 @@ function wellKnownLlmsAlias() {
   };
 }
 
+/**
+ * Real last-modified dates for The Back Office notes, from their frontmatter.
+ * Every other page gets no `lastmod`: a build timestamp on all 120 URLs says
+ * "everything changed" on every deploy, and Google learns to ignore it.
+ */
+function backOfficeDates() {
+  const dir = fileURLToPath(new URL('./src/content/back-office/', import.meta.url));
+  const map = new Map();
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.md'))) {
+    const { data } = matter(readFileSync(path.join(dir, f), 'utf-8'));
+    if (data.draft) continue;
+    map.set(`https://skills.40rty.ai/back-office/${f.replace(/\.md$/, '')}/`, new Date(data.updatedDate ?? data.pubDate));
+  }
+  return map;
+}
+const NOTE_DATES = backOfficeDates();
+const NEWEST_NOTE = [...NOTE_DATES.values()].sort((a, b) => b - a)[0];
+
 export default defineConfig({
   site: 'https://skills.40rty.ai',
   base: '/',
@@ -49,7 +68,12 @@ export default defineConfig({
       // Every page here is a real destination — the skill pages especially,
       // since each one is the answer to "how do I do <task> in Shopify admin".
       changefreq: 'weekly',
-      lastmod: new Date(),
+      serialize(item) {
+        const date = NOTE_DATES.get(item.url) ?? (item.url.endsWith('/back-office/') ? NEWEST_NOTE : undefined);
+        if (date) item.lastmod = date.toISOString();
+        else delete item.lastmod;
+        return item;
+      },
     }),
     wellKnownLlmsAlias(),
   ],
