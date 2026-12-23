@@ -1,23 +1,29 @@
 # PR Lens (https://github.com/coldteadotai/pr-lens): architecture + data-flow
-# diagrams on every pull request, drawn in our own CI with our own model key
+# diagrams on a pull request, drawn in our own CI with our own model key
 # (OpenRouter, secret PR_LENS_API_KEY), so there is no prlens.dev plan to pay.
+#
+# ON DEMAND ONLY: add the `pr-lens` label to a PR to run it. The label comes off
+# when the run ends, so adding it again runs it again.
 name: PR Lens
 
 on:
   pull_request:
+    types: [labeled]
 
 permissions:
   contents: write # publish the rendered SVGs to the orphan pr-lens branch
   pull-requests: write # post the comment
 
-concurrency:
-  group: pr-lens-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   lens:
     # fork PRs get no secrets
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.label.name == 'pr-lens' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    # On the job, not the workflow: another label's skipped run must not cancel this one.
+    concurrency:
+      group: pr-lens-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -31,3 +37,10 @@ jobs:
           base-url: https://openrouter.ai/api/v1
           model: google/gemini-3.7-flash
           branding: false
+
+      - name: Take the label off, so it can be added again
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${PR}/labels/pr-lens"
