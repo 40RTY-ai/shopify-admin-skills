@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { ORGANIZATION_REF } from '../../../lib/schema';
+import { skillDescriptionOverride, skillHeading, skillPageTitle } from '../../../lib/skillTitle';
 import SignupSection from '../../../components/SignupSection.astro';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -183,17 +184,17 @@ function metaDescription(desc: string): string {
   if (d.length < 120 && d.length + suffix.length <= MAX) return d.replace(/\.?$/, '.') + suffix;
   return d;
 }
-const metaDesc = metaDescription(frontmatter.description);
+const metaDesc = skillDescriptionOverride(frontmatter.name) ?? metaDescription(frontmatter.description);
 ---
 
 <Base
-  title={`${humanName(frontmatter.name)} — Shopify Admin Skills`}
+  title={skillPageTitle(frontmatter.name)}
   description={metaDesc}
   type="article"
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: `${humanName(frontmatter.name)} — Shopify Admin Skills`,
+    headline: skillHeading(frontmatter.name),
     description: frontmatter.description,
     url: `https://skills.40rty.ai/skills/${Astro.params.category}/${Astro.params.slug}/`,
     articleSection: categoryName,
@@ -263,7 +264,7 @@ const metaDesc = metaDescription(frontmatter.description);
         <span>{humanName(frontmatter.name)}</span>
       </nav>
 
-      <h1 class="skill-title">{humanName(frontmatter.name)}</h1>
+      <h1 class="skill-title">{skillHeading(frontmatter.name)}</h1>
       <p class="skill-desc">{frontmatter.description}</p>
       <p class="skill-slug"><code>{frontmatter.name}</code></p>
 
