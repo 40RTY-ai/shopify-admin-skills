@@ -25,7 +25,7 @@ Identifies customers who started checkout but did not complete their purchase, g
 |-----------|------|----------|---------|-------------|
 | store | string | yes | — | Store domain (e.g., mystore.myshopify.com) |
 | format | string | no | human | Output format: `human` or `json` |
-| dry_run | bool | no | false | Preview operations without executing mutations |
+| dry_run | bool | no | true | Preview operations without executing mutations. Pass `false` only after a person confirmed the preview |
 | days_back | integer | no | 7 | Lookback window for abandoned checkouts |
 | min_cart_value | float | no | 0 | Minimum cart total to include (USD) |
 | discount_pct | integer | no | 10 | Discount percentage to create per customer |

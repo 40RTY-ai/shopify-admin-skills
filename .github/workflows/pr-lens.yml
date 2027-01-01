@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: coldteadotai/pr-lens/packages/action@v0
+      - uses: coldteadotai/pr-lens/packages/action@8e7dc57f7ae09668dc73389c3b1cf2da4f448ee6 # v0
         with:
           api-key: ${{ secrets.PR_LENS_API_KEY }}
           provider: openai-compatible

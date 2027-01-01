@@ -24,7 +24,7 @@ Cancels an unfulfilled or partially-unfulfilled order with configurable restock,
 |-----------|------|----------|---------|-------------|
 | store | string | yes | — | Store domain (e.g., mystore.myshopify.com) |
 | format | string | no | human | Output format: `human` or `json` |
-| dry_run | bool | no | false | Preview operations without executing mutations |
+| dry_run | bool | no | true | Preview operations without executing mutations. Pass `false` only after a person confirmed the preview |
 | order_id | string | yes | — | GID of the order (e.g., `gid://shopify/Order/12345`) |
 | reason | string | no | `OTHER` | Cancel reason: `CUSTOMER`, `DECLINED`, `FRAUD`, `INVENTORY`, `STAFF`, `OTHER` |
 | restock | bool | no | true | Restock inventory for cancelled line items |

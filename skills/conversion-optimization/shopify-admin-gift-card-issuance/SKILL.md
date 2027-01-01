@@ -25,7 +25,7 @@ Issues Shopify native gift cards to customers programmatically — as goodwill f
 |-----------|------|----------|---------|-------------|
 | store | string | yes | — | Store domain (e.g., mystore.myshopify.com) |
 | format | string | no | human | Output format: `human` or `json` |
-| dry_run | bool | no | false | Preview operations without executing mutations |
+| dry_run | bool | no | true | Preview operations without executing mutations. Pass `false` only after a person confirmed the preview |
 | customer_email | string | yes* | — | Customer email to look up and associate with the gift card |
 | customer_id | string | yes* | — | Customer GID (alternative to email) |
 | amount | float | yes | — | Gift card value in the store's default currency |

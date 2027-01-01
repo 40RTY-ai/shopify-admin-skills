@@ -25,7 +25,7 @@ Processes refunds and creates replacement orders without navigating the Shopify 
 |-----------|------|----------|---------|-------------|
 | store | string | yes | — | Store domain (e.g., mystore.myshopify.com) |
 | format | string | no | human | Output format: `human` or `json` |
-| dry_run | bool | no | false | Preview operations without executing mutations |
+| dry_run | bool | no | true | Preview operations without executing mutations. Pass `false` only after a person confirmed the preview |
 | order_id | string | yes | — | GID of the order (e.g., `gid://shopify/Order/12345`) |
 | refund_line_items | array | no | all refundable | Array of `{line_item_id, quantity}` to refund; if omitted, refunds all refundable quantities |
 | reason | string | no | other | Refund reason: `customer`, `fraud`, `inventory`, `declined`, `other` |
