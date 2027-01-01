@@ -105,7 +105,10 @@ function renderMarkdown(md: string): string {
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_link, label, href) =>
+        /^(https?:\/\/|\/(?!\/)|\.{1,2}\/|#)/i.test(href)
+          ? `<a href="${href.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">${label}</a>`
+          : label);
   }
 
   for (const line of lines) {

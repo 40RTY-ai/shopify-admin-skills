@@ -24,7 +24,7 @@ Applies a percentage or fixed price adjustment to every variant across a Shopify
 |-----------|------|----------|---------|-------------|
 | store | string | yes | — | Store domain (e.g., mystore.myshopify.com) |
 | format | string | no | human | Output format: `human` or `json` |
-| dry_run | bool | no | false | Preview operations without executing mutations |
+| dry_run | bool | no | true | Preview operations without executing mutations. Pass `false` only after a person confirmed the preview |
 | collection_id | string | no* | — | GID of collection to target (e.g., `gid://shopify/Collection/123`) |
 | tag | string | no* | — | Product tag to filter by (alternative to collection_id) |
 | adjustment_type | string | yes | — | `percent` or `fixed` |
